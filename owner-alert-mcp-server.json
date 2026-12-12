@@ -1,0 +1,80 @@
+{
+  "name": "Support - Owner Alert (MCP Server)",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "owner-alert"
+      },
+      "name": "MCP Server Trigger",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 1,
+      "position": [-192, 64]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool to immediately notify the shop owner on Telegram that a human is needed. Call it when: the customer asks for a person; wants a refund or return; complains; reports a lost or damaged package; wants to cancel an order or change an address; asks about order status; or when you are unsure or cannot answer. Inputs: chat_id (the customer's Telegram chat ID), reason (a short label, e.g. 'refund request'), summary (2-4 sentences: what the customer wants, what was already said, and any model or order details). Always call log_handoff right after this tool. Do not use it for normal questions you can answer yourself.",
+        "chatId": "YOUR_OWNER_TELEGRAM_CHAT_ID",
+        "text": "=🚨 Human handoff needed\n\nCustomer chat ID: {{ $fromAI('chat_id','The customer Telegram chat ID','string') }}\nReason: {{ $fromAI('reason','Why a human is needed (refund, complaint, customer asked for a person, unsure)','string') }}\n\nSummary:\n{{ $fromAI('summary','Short summary of the conversation so far, 2-4 sentences','string') }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "name": "alert_owner",
+      "type": "n8n-nodes-base.telegramTool",
+      "typeVersion": 1.2,
+      "position": [-192, 304]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool to save a handoff record in the Handoffs sheet. Call it every time, right after alert_owner, with exactly the same chat_id, reason and summary. Never call it alone and never for normal questions. The time is added automatically.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Orders"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "YOUR_HANDOFFS_SHEET_GID",
+          "mode": "list",
+          "cachedResultName": "Handoffs"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            { "id": "Time", "displayName": "Time", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true },
+            { "id": "ChatID", "displayName": "ChatID", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true },
+            { "id": "Reason", "displayName": "Reason", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true },
+            { "id": "Summary", "displayName": "Summary", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "name": "log_handoff",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [80, 304]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "alert_owner": {
+      "ai_tool": [[{ "node": "MCP Server Trigger", "type": "ai_tool", "index": 0 }]]
+    },
+    "log_handoff": {
+      "ai_tool": [[{ "node": "MCP Server Trigger", "type": "ai_tool", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}
