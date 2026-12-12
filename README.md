@@ -91,10 +91,10 @@ The handoff logic (notify the owner, then log it) lives in its own workflow and 
 ![Owner alert MCP server workflow](Screenshot%202026-12-12%20170045.png)
 
 ### 3. Telegram conversation
-![Customer chat with the bot](Screenshot$202026-12-12-205640.png)
+![Customer chat with the bot](Screenshot%202026-12-12%20205640.png)
 
 ### 4. Google Sheets (Orders and Handoffs)
-![Orders and Handoffs sheets](Screenshot%202026-12-12-205937.png)
+![Orders and Handoffs sheets](Screenshot%202026-12-12%20205937.png)
 
 ## Author
 
