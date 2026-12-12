@@ -84,7 +84,17 @@ The handoff logic (notify the owner, then log it) lives in its own workflow and 
 
 ## Screenshots
 
-_Add screenshots here: the n8n workflows, a sample Telegram conversation, and the Orders and Handoffs sheets._
+### 1. Support Agent workflow (n8n)
+![Support agent workflow in n8n](Screenshot%202026-12-12%20170035.png)
+
+### 2. Owner Alert MCP server workflow
+![Owner alert MCP server workflow](Screenshot%202026-12-12%20170045.png)
+
+### 3. Telegram conversation
+![Customer chat with the bot](Screenshot%202026-12-12%20170156.png)
+
+### 4. Google Sheets (Orders and Handoffs)
+![Orders and Handoffs sheets](Screenshot%202026-12-12%20170204.png)
 
 ## Author
 
